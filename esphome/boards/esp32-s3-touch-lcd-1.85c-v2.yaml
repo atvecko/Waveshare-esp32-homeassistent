@@ -119,7 +119,7 @@ switch:
   # Versterker (NS4150B) aan/uit
   - platform: gpio
     id: speaker_amp
-    name: Versterker
+    name: Zesilovač
     pin: GPIO15
     restore_mode: RESTORE_DEFAULT_ON
     entity_category: config
