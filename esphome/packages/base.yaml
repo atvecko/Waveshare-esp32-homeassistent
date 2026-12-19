@@ -89,7 +89,7 @@ output:
 light:
   - platform: monochromatic
     id: backlight
-    name: Scherm
+    name: Displej
     icon: mdi:television
     output: backlight_output
     restore_mode: ALWAYS_ON
@@ -98,7 +98,7 @@ light:
 number:
   - platform: template
     id: screen_brightness
-    name: Schermhelderheid
+    name: Jas displeje
     icon: mdi:brightness-6
     entity_category: config
     unit_of_measurement: "%"
@@ -119,7 +119,7 @@ number:
                 value: !lambda return x;
   - platform: template
     id: screen_dim_brightness
-    name: Helderheid in rust
+    name: Jas v klidu
     icon: mdi:brightness-4
     entity_category: config
     unit_of_measurement: "%"
@@ -131,7 +131,7 @@ number:
     restore_value: true
   - platform: template
     id: screen_timeout
-    name: Scherm dimmen na
+    name: Ztlumit displej po
     icon: mdi:timer-sand
     entity_category: config
     unit_of_measurement: s
@@ -171,12 +171,12 @@ binary_sensor:
 
 button:
   - platform: restart
-    name: Herstarten
+    name: Restartovat
     entity_category: diagnostic
 
 sensor:
   - platform: wifi_signal
-    name: WiFi-signaal
+    name: Signál Wi-Fi
     update_interval: 60s
     entity_category: diagnostic
 

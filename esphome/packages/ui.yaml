@@ -388,7 +388,7 @@ lvgl:
                       align: TOP_MID
                       y: 58
                       text_font: font_title
-                      text: "Bediening"
+                      text: "Ovládání"
                   - button:
                       id: btn_ctl_mic
                       align: CENTER
@@ -414,7 +414,7 @@ lvgl:
                       y: 46
                       text_font: font_small
                       text_color: ${color_text_dim}
-                      text: "Microfoon aan"
+                      text: "Mikrofon zapnut"
                   - button:
                       id: btn_ctl_screen
                       align: CENTER
@@ -438,7 +438,7 @@ lvgl:
                       y: 46
                       text_font: font_small
                       text_color: ${color_text_dim}
-                      text: "Scherm uit"
+                      text: "Vypnout displej"
                   # Helderheid
                   - obj:
                       align: CENTER
@@ -538,7 +538,7 @@ lvgl:
                       align: TOP_MID
                       y: 142
                       text_font: font_title
-                      text: "Weer laden..."
+                      text: "Načítám počasí..."
                   # Luchtvochtigheid en wind
                   - obj:
                       align: TOP_MID
@@ -960,7 +960,7 @@ script:
           then:
             - switch.turn_off: timer_ringing
 
-  # Knop "Scherm uit" op de pagina Bediening; aanraken zet hem weer aan.
+  # Knop "Vypnout displej" op de pagina Bediening; aanraken zet hem weer aan.
   - id: screen_off
     then:
       - script.stop: screen_wake
@@ -1019,15 +1019,15 @@ script:
       - lvgl.label.update:
           id: lbl_date
           text: !lambda |-
-            static const char *const days[] = {"zondag", "maandag", "dinsdag", "woensdag",
-                                               "donderdag", "vrijdag", "zaterdag"};
-            static const char *const months[] = {"januari", "februari", "maart", "april",
-                                                 "mei", "juni", "juli", "augustus",
-                                                 "september", "oktober", "november", "december"};
+            static const char *const days[] = {"neděle", "pondělí", "úterý", "středa",
+                                               "čtvrtek", "pátek", "sobota"};
+            static const char *const months[] = {"ledna", "února", "března", "dubna",
+                                                 "května", "června", "července", "srpna",
+                                                 "září", "října", "listopadu", "prosince"};
             auto now = id(ha_time).now();
             if (!now.is_valid())
               return std::string("");
-            return str_sprintf("%s %d %s", days[now.day_of_week - 1], now.day_of_month,
+            return str_sprintf("%s %d. %s", days[now.day_of_week - 1], now.day_of_month,
                                months[now.month - 1]);
 
   # Weersverwachting ophalen via de actie weather.get_forecasts.
@@ -1051,7 +1051,7 @@ script:
                 on_success:
                   - lambda: id(forecast_state) = 1;
                   - lambda: |-
-                      static const char *const days[] = {"zo", "ma", "di", "wo", "do", "vr", "za"};
+                      static const char *const days[] = {"ne", "po", "út", "st", "čt", "pá", "so"};
                       static const int month_offset[] = {0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4};
                       JsonArrayConst list = response["${weather_entity}"]["forecast"].as<JsonArrayConst>();
                       auto now = id(ha_time).now();
@@ -1108,21 +1108,21 @@ script:
                   uint32_t tint;
                 };
                 static const Condition conditions[] = {
-                    {"sunny", "\U0000f157", "Zonnig", 0xFFC107, 0x1F1A0A},
-                    {"clear-night", "\U0000f159", "Helder", 0x9FA8DA, 0x0E1226},
-                    {"partlycloudy", "\U0000f172", "Half bewolkt", 0xFFD54F, 0x18180F},
-                    {"cloudy", "\U0000f15c", "Bewolkt", 0xB0BEC5, 0x141B20},
-                    {"fog", "\U0000e818", "Mist", 0x90A4AE, 0x161C20},
-                    {"rainy", "\U0000f176", "Regen", 0x4FC3F7, 0x0A1A26},
-                    {"pouring", "\U0000f61f", "Stortregen", 0x29B6F6, 0x071622},
-                    {"snowy", "\U0000e2cd", "Sneeuw", 0xE1F5FE, 0x18222A},
-                    {"snowy-rainy", "\U0000f60b", "Natte sneeuw", 0x81D4FA, 0x121E28},
-                    {"hail", "\U0000f67f", "Hagel", 0xB3E5FC, 0x121E28},
-                    {"lightning", "\U0000ebdb", "Onweer", 0xFFEB3B, 0x18142A},
-                    {"lightning-rainy", "\U0000ebdb", "Onweersbuien", 0xFFEB3B, 0x151226},
-                    {"windy", "\U0000efd8", "Winderig", 0x80CBC4, 0x0B1E1C},
-                    {"windy-variant", "\U0000efd8", "Winderig", 0x80CBC4, 0x0B1E1C},
-                    {"exceptional", "\U0000f083", "Uitzonderlijk", 0xFF7043, 0x22140C},
+                    {"sunny", "\U0000f157", "Slunečno", 0xFFC107, 0x1F1A0A},
+                    {"clear-night", "\U0000f159", "Jasno", 0x9FA8DA, 0x0E1226},
+                    {"partlycloudy", "\U0000f172", "Polojasno", 0xFFD54F, 0x18180F},
+                    {"cloudy", "\U0000f15c", "Zataženo", 0xB0BEC5, 0x141B20},
+                    {"fog", "\U0000e818", "Mlha", 0x90A4AE, 0x161C20},
+                    {"rainy", "\U0000f176", "Déšť", 0x4FC3F7, 0x0A1A26},
+                    {"pouring", "\U0000f61f", "Liják", 0x29B6F6, 0x071622},
+                    {"snowy", "\U0000e2cd", "Sníh", 0xE1F5FE, 0x18222A},
+                    {"snowy-rainy", "\U0000f60b", "Déšť se sněhem", 0x81D4FA, 0x121E28},
+                    {"hail", "\U0000f67f", "Kroupy", 0xB3E5FC, 0x121E28},
+                    {"lightning", "\U0000ebdb", "Bouřka", 0xFFEB3B, 0x18142A},
+                    {"lightning-rainy", "\U0000ebdb", "Bouřky", 0xFFEB3B, 0x151226},
+                    {"windy", "\U0000efd8", "Větrno", 0x80CBC4, 0x0B1E1C},
+                    {"windy-variant", "\U0000efd8", "Větrno", 0x80CBC4, 0x0B1E1C},
+                    {"exceptional", "\U0000f083", "Výjimečné", 0xFF7043, 0x22140C},
                 };
                 auto find = [](const std::string &state) -> const Condition * {
                   for (const auto &c : conditions) {
@@ -1147,7 +1147,7 @@ script:
                 lv_label_set_text(id(wx_icon), icon);
                 lv_obj_set_style_text_color(id(wx_icon), color, LV_PART_MAIN);
                 lv_label_set_text(id(wx_temp), temp_text.c_str());
-                lv_label_set_text(id(wx_cond), now ? now->text : "Geen weergegevens");
+                lv_label_set_text(id(wx_cond), now ? now->text : "Žádná data o počasí");
 
                 float humidity = id(weather_humidity).state;
                 lv_label_set_text(id(wx_humidity),
@@ -1180,11 +1180,11 @@ script:
                 // Uitleg als er geen weer of geen verwachting is
                 const char *hint = nullptr;
                 if (now == nullptr && id(forecast_state) != 0)
-                  hint = "Geen weer gevonden.\nControleer weather_entity\n(${weather_entity}).";
+                  hint = "Počasí nenalezeno.\nZkontroluj weather_entity\n(${weather_entity}).";
                 else if (id(fc_count) == 0 && id(forecast_state) == 2)
-                  hint = "Voor de verwachting: zet in Home Assistant bij dit apparaat 'acties uitvoeren' aan.";
+                  hint = "Pro předpověď povol v HA u zařízení provádění akcí.";
                 else if (id(fc_count) == 0)
-                  hint = "Verwachting laden...";
+                  hint = "Načítám předpověď...";
                 if (hint != nullptr) {
                   lv_label_set_text(id(wx_hint), hint);
                   lv_obj_remove_flag(id(wx_hint), LV_OBJ_FLAG_HIDDEN);
@@ -1220,17 +1220,17 @@ script:
           unsigned left = timer.seconds_left;
           unsigned h = left / 3600, m = (left % 3600) / 60, s = left % 60;
           id(timer_text) = h > 0 ? str_sprintf("%u:%02u:%02u", h, m, s) : str_sprintf("%02u:%02u", m, s);
-          std::string name = timer.name.empty() ? std::string("Timer") : timer.name;
+          std::string name = timer.name.empty() ? std::string("Minutka") : timer.name;
           if (timers.size() > 1)
             name += str_sprintf(" (+%u)", (unsigned) (timers.size() - 1));
           id(timer_name) = name;
           id(timer_progress) = timer.total_seconds > 0 ? (int) (1000ULL * left / timer.total_seconds) : 0;
           if (!timer.is_active) {
-            id(timer_end_text) = "Gepauzeerd";
+            id(timer_end_text) = "Pozastaveno";
           } else {
             auto now = id(ha_time).now();
             if (now.is_valid())
-              id(timer_end_text) = "Klaar om " + ESPTime::from_epoch_local(now.timestamp + left).strftime("%H:%M");
+              id(timer_end_text) = "Hotovo v " + ESPTime::from_epoch_local(now.timestamp + left).strftime("%H:%M");
             else
               id(timer_end_text) = "";
           }
@@ -1345,7 +1345,7 @@ script:
                 text: "\U0000e02b"
             - lvgl.label.update:
                 id: lbl_ctl_mic
-                text: "Microfoon uit"
+                text: "Mikrofon vypnut"
           else:
             - lvgl.widget.update:
                 id: btn_ctl_mic
@@ -1355,7 +1355,7 @@ script:
                 text: "\U0000e31d"
             - lvgl.label.update:
                 id: lbl_ctl_mic
-                text: "Microfoon aan"
+                text: "Mikrofon zapnut"
 
       # --- Rust / microfoon uit / geen verbinding ---
       - if:
@@ -1387,8 +1387,8 @@ script:
                             id: lbl_notice
                             text: !lambda |-
                               if (id(init_in_progress))
-                                return std::string("Opstarten...");
-                              return std::string("Geen verbinding");
+                                return std::string("Spouštím...");
+                              return std::string("Bez připojení");
                         - lvgl.widget.show: lbl_notice
                       else:
                         - lvgl.widget.hide: lbl_notice
@@ -1461,7 +1461,7 @@ script:
                 border_color: ${color_listening}
             - lvgl.label.update:
                 id: lbl_status
-                text: "Luisteren..."
+                text: "Poslouchám..."
                 text_color: ${color_listening}
             - script.execute: listen_pulse
       - if:
@@ -1474,7 +1474,7 @@ script:
             - lvgl.widget.show: spinner
             - lvgl.label.update:
                 id: lbl_status
-                text: "Even denken..."
+                text: "Přemýšlím..."
                 text_color: ${color_thinking}
       - if:
           condition:
@@ -1486,7 +1486,7 @@ script:
                 border_color: ${color_replying}
             - lvgl.label.update:
                 id: lbl_status
-                text: "Antwoord"
+                text: "Odpověď"
                 text_color: ${color_replying}
       - if:
           condition:
@@ -1498,7 +1498,7 @@ script:
                 border_color: ${color_error}
             - lvgl.label.update:
                 id: lbl_status
-                text: "Er ging iets mis"
+                text: "Něco se pokazilo"
                 text_color: ${color_error}
       - if:
           condition:
@@ -1507,11 +1507,11 @@ script:
             - lvgl.widget.hide: spinner
             - lvgl.label.update:
                 id: lbl_status
-                text: "Timer klaar!"
+                text: "Minutka doběhla!"
                 text_color: ${color_thinking}
             - lvgl.label.update:
                 id: lbl_text
                 text: !lambda |-
-                  std::string name = id(finished_timer_name).empty() ? std::string("Timer")
+                  std::string name = id(finished_timer_name).empty() ? std::string("Minutka")
                                                                      : id(finished_timer_name);
-                  return name + "\n\nZeg \"stop\" of tik op het scherm";
+                  return name + "\n\nŘekni \"stop\" nebo klepni na displej";

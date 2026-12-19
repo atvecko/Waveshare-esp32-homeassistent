@@ -62,10 +62,10 @@ sensor:
     passive: true
     measurement_duration: 2s
     peak:
-      name: Microfoon piek
+      name: Mikrofon špička
       entity_category: diagnostic
     rms:
-      name: Microfoon niveau
+      name: Mikrofon úroveň
       entity_category: diagnostic
 
 media_player:
@@ -215,7 +215,7 @@ voice_assistant:
 switch:
   - platform: template
     id: mute
-    name: Microfoon uit
+    name: Mikrofon vypnut
     icon: mdi:microphone-off
     optimistic: true
     restore_mode: RESTORE_DEFAULT_OFF
@@ -270,7 +270,7 @@ switch:
 button:
   # Speaker testen zonder de spraakassistent
   - platform: template
-    name: Testgeluid afspelen
+    name: Přehrát testovací zvuk
     icon: mdi:volume-high
     entity_category: diagnostic
     on_press:
